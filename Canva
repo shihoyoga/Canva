@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Canva入門講座スライド</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --beige: #CBBA9D;
+      --white: #ffffff;
+      --green: #C1C694;
+      --brown: #BD8C77;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans",
+        "Yu Gothic", "Helvetica Neue", Arial, sans-serif;
+      background: var(--beige);
+      color: #444;
+      overflow: hidden;
+    }
+
+    .slider {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slides {
+      display: flex;
+      height: 100%;
+      transition: transform 0.4s ease;
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      padding: 32px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* 1枚目デザイン */
+    .slide--1 {
+      background: linear-gradient(135deg, var(--beige), var(--green));
+    }
+
+    /* 2枚目デザイン */
+    .slide--2 {
+      background: var(--white);
+    }
+
+    .slide-header {
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #666;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.7);
+      font-size: 11px;
+      color: #555;
+      margin-top: 8px;
+    }
+
+    .tag-pill span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brown);
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .title-main {
+      margin-top: 36px;
+      font-size: 24px;
+      line-height: 1.5;
+      font-weight: 600;
+      color: #3c342b;
+    }
+
+    .title-sub {
+      margin-top: 12px;
+      font-size: 14px;
+      color: #5a5247;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--brown);
+      color: #fff;
+      font-size: 11px;
+    }
+
+    .foot-note {
+      font-size: 11px;
+      color: #5a5247;
+      opacity: 0.85;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .usasho {
+      font-size: 12px;
+      color: #4b4238;
+    }
+
+    .dot-nav {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    .dot--active {
+      width: 10px;
+      height: 10px;
+      background: var(--brown);
+    }
+
+    /* 2枚目用 */
+    .section-label {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #888;
+    }
+
+    .goal-box {
+      margin-top: 24px;
+      padding: 18px 16px;
+      border-radius: 16px;
+      background: #f6f3ec;
+      border: 1px solid #e1d7c7;
+    }
+
+    .goal-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #493b2f;
+    }
+
+    .goal-text {
+      font-size: 13px;
+      line-height: 1.7;
+      color: #5b4d3f;
+    }
+
+    .list {
+      margin-top: 18px;
+      font-size: 12px;
+      color: #5b4d3f;
+      line-height: 1.7;
+    }
+
+    .list li {
+      list-style: none;
+      display: flex;
+      gap: 6px;
+      align-items: flex-start;
+    }
+
+    .list li::before {
+      content: "・";
+      color: var(--brown);
+      margin-top: 0;
+    }
+
+    .highlight {
+      color: var(--brown);
+      font-weight: 600;
+    }
+
+    /* 矢印ボタン */
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .nav-btn--prev {
+      left: 10px;
+    }
+
+    .nav-btn--next {
+      right: 10px;
+    }
+
+    .nav-btn span {
+      font-size: 18px;
+      color: #7a6b5c;
+    }
+
+    @media (min-width: 768px) {
+      .slide {
+        padding: 40px 60px 48px;
+      }
+
+      .title-main {
+        font-size: 30px;
+      }
+
+      .goal-box {
+        padding: 22px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="slider" id="slider">
+    <div class="slides" id="slides">
+      <!-- Slide 1 -->
+      <section class="slide slide--1">
+        <div>
+          <div class="slide-header">USASHIHO TOOL CLASS</div>
+          <div class="tag-pill">
+            <span></span> Canva 入門編
+          </div>
+
+          <h1 class="title-main">
+            うさしほ流 Canva入門講座<br />
+            〜迷わず使えるようになる2時間〜
+          </h1>
+          <p class="title-sub">
+            デザインのセンスよりも、<br />
+            「まずは1枚、作ってみること」からはじめましょう。
+          </p>
+          <div class="badge">月イチ・ツール活用講座</div>
+        </div>
+
+        <div class="footer-row">
+          <p class="usasho">USASHIHO / Canva &amp; Tool Class</p>
+          <div class="dot-nav">
+            <div class="dot dot--active"></div>
+            <div class="dot"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 2 -->
+      <section class="slide slide--2">
+        <div>
+          <div class="section-label">TODAY'S GOAL</div>
+
+          <div class="goal-box">
+            <div class="goal-title">今日のゴールは、たったひとつ。</div>
+            <p class="goal-text">
+              Canvaを使うことに、<br />
+              <span class="highlight">今よりもワクワクできる自分になること。</span>
+            </p>
+          </div>
+
+          <ul class="list">
+            <li>Canvaを「むずかしいもの」ではなく「触ってみたいもの」にする。</li>
+            <li>完成度よりも、まずは <span class="highlight">1枚作ってみる経験</span> を優先する。</li>
+            <li>この2時間のあいだに、今後も使える“あなたの1枚”を形にしてみましょう。</li>
+          </ul>
+
+          <p class="foot-note" style="margin-top: 18px;">
+            このあと、「今日この時間でどんな1枚を作りたいか？」をチャットでシェアしてもらいます。
+          </p>
+        </div>
+
+        <div class="footer-row">
+          <p class="usasho">Goal / Canvaを楽しめる自分に</p>
+          <div class="dot-nav">
+            <div class="dot"></div>
+            <div class="dot dot--active"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- arrows -->
+    <button class="nav-btn nav-btn--prev" id="prevBtn">
+      <span>‹</span>
+    </button>
+    <button class="nav-btn nav-btn--next" id="nextBtn">
+      <span>›</span>
+    </button>
+  </div>
+
+  <script>
+    const slides = document.getElementById("slides");
+    const dots = document.querySelectorAll(".dot");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    let currentIndex = 0;
+    const totalSlides = document.querySelectorAll(".slide").length;
+
+    function updateSlide(index) {
+      if (index < 0) index = 0;
+      if (index > totalSlides - 1) index = totalSlides - 1;
+      currentIndex = index;
+      slides.style.transform = `translateX(${-100 * currentIndex}%)`;
+      dots.forEach((d, i) =>
+        d.classList.toggle("dot--active", i === currentIndex)
+      );
+    }
+
+    prevBtn.addEventListener("click", () => {
+      updateSlide(currentIndex - 1);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      updateSlide(currentIndex + 1);
+    });
+
+    // スワイプ操作
+    let startX = 0;
+    let isTouching = false;
+
+    slides.addEventListener("touchstart", (e) => {
+      isTouching = true;
+      startX = e.touches[0].clientX;
+    });
+
+    slides.addEventListener("touchmove", (e) => {
+      if (!isTouching) return;
+    });
+
+    slides.addEventListener("touchend", (e) => {
+      if (!isTouching) return;
+      const endX = e.changedTouches[0].clientX;
+      const diffX = endX - startX;
+      const threshold = 40; // スワイプ判定
+
+      if (diffX > threshold) {
+        // 右→左にスワイプ（前へ）
+        updateSlide(currentIndex - 1);
+      } else if (diffX < -threshold) {
+        // 左→右にスワイプ（次へ）
+        updateSlide(currentIndex + 1);
+      }
+      isTouching = false;
+    });
+  </script>
+</body>
+</html>
